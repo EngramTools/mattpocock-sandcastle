@@ -1,5 +1,17 @@
 # @ai-hero/sandcastle
 
+## 0.19.0
+
+### Minor Changes
+
+- b79a61c: `sandcastle init` no longer assumes every project uses npm. It writes the sandbox install hook only when the project has a `package.json`, with the package manager it detects (`pnpm install`, `yarn install`, `bun install` or `npm install`). The prompts' verify step runs the project's `typecheck` and `test` scripts only when `package.json` has them, and only the ones it has, with the same package manager. Without a `package.json`, init writes no install hook and no verify step, so a non-Node project no longer fails on a missing `package.json`.
+
+  Init now ends by printing a short prompt to paste into your own coding agent, which fits the generated files (install, verify commands, Dockerfile and hooks) to your project.
+
+### Patch Changes
+
+- 2e4cf54: `sandcastle init`'s next steps no longer tell a project without a `package.json` to add a `sandcastle` script to it. They say to start the agent with `npx tsx .sandcastle/main.mts` instead. With a `package.json`, they still add the script and run it with the detected package manager.
+
 ## 0.18.0
 
 ### Minor Changes
